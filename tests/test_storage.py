@@ -110,6 +110,22 @@ def test_cache_and_source_changes(project):
     assert project.scan() == (0, 0) and not project.documents()
 
 
+def test_same_basename_different_bytes_and_two_companies_in_one_folder(project):
+    project.save("org", [{"name": "OrionDemo"}])
+    root = Path(project.sources()[0])
+    for n, org in enumerate(("KvarcDemo", "OrionDemo")):
+        folder = root / f"batch{n}"
+        folder.mkdir()
+        (folder / "statement.txt").write_text(f"{org} Statement {MONTH} series {n}", encoding="utf8")
+    assert project.scan() == (2, 2)
+    cells, docs = project.snapshot()
+    assert not any(d["duplicate_of"] for d in docs)
+    assert len({d["sha"] for d in docs}) == 2 and totals(cells) == (2, 2, 100)
+    (root / "batch0" / "extra.txt").write_text(f"OrionDemo Statement {MONTH} another", encoding="utf8")
+    assert project.scan() == (3, 1)
+    assert len({d["org"] for d in project.documents() if "batch0" in d["path"]}) == 2
+
+
 def test_body_not_persisted(project):
     put(project)
     project.scan()
