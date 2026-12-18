@@ -1,0 +1,134 @@
+Free Use and Non-Resale License (FUNRL) v1.0
+DocCheck | Copyright (c) 2026 emirzhan
+https://github.com/emirzhan/DocCheck
+
+Free to Use / Source Available
+
+1. Scope and acceptance
+
+“Software” means the copyright-protected DocCheck code, binaries,
+documentation, templates and artwork made available under this License,
+including protected portions retained in adaptations. Section 6 excludes
+third-party materials. “Licensor” means the original project rightsholder
+identified above by GitHub account and, for any additional material
+offered on these terms, each person entitled to license that material.
+“You” means the individual or entity exercising the rights below.
+
+This License is offered for the particular version you receive. By
+exercising a right that requires and relies on this License you accept
+its terms. If acting for an entity, you must have authority to do so.
+If you decline, you may still exercise rights available independently
+of this License. No registration or activation is required.
+
+2. Free permissions
+
+The Licensor grants you a non-exclusive, worldwide license for the
+duration of the applicable economic rights, subject to these terms.
+Each permitted use is gratuitous. Remuneration for each is zero and no
+payment or royalty is due. There is no user, device or document quota.
+You may:
+
+a. Download, install, self-host, run, reproduce and back up the Software
+   for personal use or your organization's internal operations, including
+   those of commercial organizations, and for education and research.
+b. View, study, test, compile, translate, adapt and modify the Software
+   for those purposes, create forks on GitHub and submit pull requests.
+c. Publish, display, distribute and make available original and modified
+   versions, in source or executable form, including online, free of charge
+   under section 3.
+
+You may use the Software internally to deliver paid professional services,
+such as bookkeeping. You may charge for your work and give clients the
+resulting reports. This does not authorize selling the Software or paid
+access to its functions. You retain your rights in your documents, data
+and outputs. This License continues to cover any protected parts of the
+Software reproduced in an output.
+
+3. Redistribution
+
+Keep this License in full, preserve copyright, authorship and third-party
+notices, and include them with every distribution. Clearly identify any
+changes, their date and who made them. Do not imply official endorsement.
+Offer the modified version, including your changes to the Software, free
+of charge on these same terms. Each recipient receives the permissions
+directly from the relevant Licensor. You need not publish private changes.
+Nothing here limits permissions independently granted under GitHub's
+applicable terms for hosting, viewing or forking.
+
+4. Restrictions
+
+Without prior written permission from the rightsholder authorized to
+grant it, you may not, directly or indirectly:
+
+a. Sell, resell, rent or license for payment the Software, its source
+   code, substantial portions of either, or any modified version.
+b. Use protected project material to create a paid alternative or embed
+   it in a product distributed for payment, including a paid bundle.
+c. Provide paid access to the Software or its functionality, including
+   through a hosted service, SaaS or API. Monetization through
+   subscriptions, advertising, paid features, license fees or equivalent
+   arrangements is prohibited.
+d. Remove, distort or conceal authorship, present the project as your
+   own work, sublicense it on other terms or impose conflicting terms.
+e. Evade these restrictions by renaming, redesigning, rebranding,
+   partially rewriting or otherwise repackaging the Software.
+
+These conditions do not restrict independent solutions developed without
+using protected project materials, even if they perform similar functions.
+No exclusive rights in ideas, methods or facts are claimed.
+
+5. Rights retained
+
+All rights outside this grant are reserved. The project rightsholder may,
+to the extent of its rights, commercialize the Software, offer paid and
+enterprise editions, grant separate commercial licenses or individual
+permissions, sell support, implementation and custom development, and
+change the terms for future versions. Later changes do not rewrite the
+terms for copies you already received. No trademark rights are granted
+beyond accurate identification and preservation of attribution.
+
+6. Third-party materials and mandatory rights
+
+Third-party components remain under their respective licenses. This
+License does not apply to them or limit rights under those licenses.
+See THIRD_PARTY_NOTICES.md and the component notices supplied with the
+distribution. Redistributors must comply with those terms separately.
+
+In particular, where LGPL libraries such as dynamically linked Qt,
+PySide6 or Shiboken6 are used, you may modify the library portions,
+replace them with interface-compatible versions, recombine or relink the
+application, install and run the result, and reverse engineer the combined
+work to debug those modifications. These permissions prevail over any
+conflicting provision here. Nothing limits rights that applicable law
+does not allow the parties to restrict.
+
+7. Termination
+
+Your permissions under this License end automatically on breach, to the
+extent permitted by law. Stop the uses that depend on these permissions.
+Rights are reinstated if you fully cure a first breach within 30 days
+after becoming aware of it, or upon the Licensor's written reinstatement.
+Termination does not cancel grants to compliant recipients or extinguish
+accrued claims. Sections 4 through 9 remain applicable as relevant.
+
+8. Warranty and liability
+
+To the extent permitted by law, the Software comes as is, without express
+or implied warranties, including fitness, merchantability, accuracy and
+non-infringement. Check results, deadlines and legal requirements yourself
+and keep backups. No maintenance or support is promised.
+
+To the fullest extent permitted by law, neither the Licensor nor any
+contributor is liable for damage arising from use of or inability to use
+the Software, including lost data, missed deadlines and lost profits.
+These exclusions do not apply to intentional misconduct or liability,
+consumer rights or remedies that cannot lawfully be excluded or limited.
+
+9. Applicable law and interpretation
+
+The laws of the Republic of Kazakhstan govern this License, subject to
+mandatory applicable law and international treaties. Disputes may be
+brought before a court of competent jurisdiction. If a provision is
+unenforceable, the remainder continues to the extent legally possible.
+The English text controls in case of differences between translations,
+except where mandatory law requires otherwise.
