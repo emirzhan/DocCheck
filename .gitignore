@@ -5,6 +5,7 @@
 /release/
 /.scratch/
 /private/
+/tessdata/
 *.db*
 *.sqlite*
 *.dcbackup
