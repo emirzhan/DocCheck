@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0-beta.1 · 2026-12-18
+## 0.9.0-beta.1 · 2026-12-19
 
 First preview of the local monthly document review workflow. See [release assets](https://github.com/emirzhan/DocCheck/releases/tag/v0.9.0-beta.1) for available platform packages.
 
