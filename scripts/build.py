@@ -40,6 +40,8 @@ args = [
     "pypdfium2_raw",
     "--collect-data",
     "pypdfium2",
+    "--add-data",
+    "assets/fonts:assets/fonts",
 ]
 for folder in ("templates", "locales", "assets/doccheck.svg", "assets/arrow.svg", "build/notices"):
     target = "assets" if folder.endswith(".svg") else Path(folder).name

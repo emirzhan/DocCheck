@@ -19,6 +19,8 @@ Qt module notices are collected in `Qt-6.12.1-attributions.txt`. They include th
 
 ## Runtime and document processing
 
+PDF reports embed portions of [Noto Sans Regular and Bold](https://github.com/notofonts/noto-fonts/tree/main/hinted/ttf/NotoSans), © 2018 The Noto Project Authors, under the [SIL Open Font License 1.1](assets/fonts/OFL.txt). The original font files and license travel together in the application resources.
+
 | Component | License and attribution |
 | --- | --- |
 | [CPython](https://www.python.org/psf/license/) | Python Software Foundation License v2 and historical terms, including the CPython distribution's component notices. The interpreter is packaged with the application. |

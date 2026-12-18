@@ -736,12 +736,16 @@ def _pdf(path, title, info, headers, rows, t):
 
     if not QGuiApplication.instance():
         raise RuntimeError("PDF export requires QGuiApplication")
-    if not QFontDatabase.families() and os.name == "nt":
-        # Qt's headless Windows plugin does not discover installed Windows fonts.
-        for name in ("segoeui.ttf", "segoeuib.ttf"):
-            QFontDatabase.addApplicationFont(str(Path(os.environ["WINDIR"]) / "Fonts" / name))
-    if not QFontDatabase.families():
-        raise RuntimeError("Missing system fonts")
+    from . import ROOT
+
+    if not getattr(_pdf, "fonts", None):
+        ids = [
+            QFontDatabase.addApplicationFont(str(ROOT / "assets/fonts" / file))
+            for file in ("NotoSans-Regular.ttf", "NotoSans-Bold.ttf")
+        ]
+        if -1 in ids:
+            raise RuntimeError("Missing PDF fonts")
+        _pdf.fonts = QFontDatabase.applicationFontFamilies(ids[0])
     writer = QPdfWriter(str(path))
     writer.setResolution(144)
     writer.setPageLayout(
@@ -761,7 +765,8 @@ def _pdf(path, title, info, headers, rows, t):
     widths = _widths(headers, rows)
     xs = [round(sum(widths[:n]) * w / sum(widths)) for n in range(len(widths) + 1)]
     pad = 9
-    font = QFont("Segoe UI") if os.name == "nt" else QFont()
+    font = QFont(_pdf.fonts[0])
+    font.setStyleStrategy(QFont.NoFontMerging)
     font.setPointSizeF(8.5)
     bold = QFont(font)
     bold.setBold(True)

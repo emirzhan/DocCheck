@@ -89,6 +89,12 @@ def wheel_notices(name: str) -> str:
             continue
         copy_notice(Path(entry.locate()), Path(name, *names))
         count += 1
+    if count == 0 and name in {"PySide6-Essentials", "shiboken6"}:
+        # Some Unix wheels omit the dist-info license directory. Ship the
+        # applicable upstream texts and attributions also under each component.
+        for notice in ("LGPL-3.0.txt", "GPL-3.0.txt", "Qt-6.12.1-attributions.txt"):
+            copy_notice(ASSETS / notice, Path(name, notice))
+            count += 1
     if count == 0:
         raise ValueError(f"Missing license in {name} {package.version}")
     return f"{name} {package.version} | https://pypi.org/project/{name}/{package.version}/"
@@ -96,6 +102,7 @@ def wheel_notices(name: str) -> str:
 
 def assemble():
     records = [f"CPython {platform.python_version()} | https://www.python.org/"]
+    copy_notice(ROOT / "assets/fonts/OFL.txt", Path("NotoSans/OFL.txt"))
     for name in ("LICENSE", "LICENSE.ru.md", "LICENSE.kk.md", "COPYRIGHT.md", "THIRD_PARTY_NOTICES.md"):
         copy_notice(ROOT / name, Path(name))
     for name in (
@@ -206,7 +213,9 @@ def write_bundle(path, files):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--libiconv-source", action="store_true", help="Fetch verified sources for Windows")
-    parser.add_argument("--appimage-source", action="store_true", help="Fetch verified Linux launcher sources")
+    parser.add_argument(
+        "--appimage-source", action="store_true", help="Fetch verified Linux launcher sources"
+    )
     args = parser.parse_args()
     assemble()
     if args.libiconv_source:

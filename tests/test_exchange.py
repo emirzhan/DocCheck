@@ -286,7 +286,7 @@ def test_pdf_repeated_header_and_unicode(tmp_path, monkeypatch):
     with pypdfium2.PdfDocument(path) as document:
         assert len(document) >= 3
         text = [page.get_textpage().get_text_bounded() for page in document]
-        assert all("Сводка" in page and "Атауы" in page for page in text)
+        assert all("Сводка" in page and "Атауы" in page for page in text), [repr(p[:120]) for p in text]
         assert "Үлгі" in text[0] and "finished" in text[-1]
 
 
