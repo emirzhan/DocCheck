@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+<rect width="1200" height="260" rx="24" fill="#103f3b"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#fff"><text x="64" y="111" font-size="66" font-weight="700">DocCheck</text>
+<text x="68" y="165" font-size="30" fill="#a1f2c7">Always know which documents are missing.</text>
+<text x="70" y="213" font-size="17" letter-spacing="3" fill="#cfdfde">OFFLINE  /  LOCAL OCR  /  SOURCE AVAILABLE</text></g>
+<g transform="translate(835,31) rotate(-7 100 100)">
+<rect width="232" height="196" x="35" y="9" rx="18" fill="#2c615c"/>
+<rect width="232" height="196" rx="18" fill="#effaf6"/>
+<path d="M75 52h120M75 101h78M75 150h103" stroke="#86bdb0" stroke-width="12" stroke-linecap="round"/>
+<path d="m28 50 10 10 19-21m-29 61 10 10 19-21" stroke="#147d65" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="42" cy="150" r="13" stroke="#d27b44" fill="none" stroke-width="6"/></g></svg>
