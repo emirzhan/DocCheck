@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Copyright 2026 emirzhan · FUNRL v1.0
+# Copyright 2026 emirzhan
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 set -euo pipefail
 export QT_QPA_PLATFORM=offscreen
 mkdir -p release

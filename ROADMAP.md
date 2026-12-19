@@ -9,7 +9,7 @@ The [beta](CHANGELOG.md) focuses on monthly document checks on one computer. The
 - **Improve date handling.** Track individual days and weeks within a month. Resolve conflicting dates explicitly and expand Kazakh date and document variants using independent evaluation sets.
 - **Test packaging and recovery.** Exercise normal installation, upgrade, profile migration, interrupted writes, rollback and uninstall on clean machines. Record the exact platforms and build hashes tested.
 - **Reduce long pauses.** Measure large sets of mixed PDFs, spreadsheets, photos and shared folders with real widget rendering. Reduce peak memory and time spent rebuilding a large snapshot.
-- **Review security and licensing.** Revisit parser isolation, backup handling and redistribution notices. Obtain legal review of FUNRL and the contributor agreement for Kazakhstan and international distribution.
+- **Review security and licensing.** Revisit parser isolation, backup handling and component notices. Verify the rights for every new contribution and bundled library before distributing future builds.
 
 ## Further work
 

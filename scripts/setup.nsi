@@ -1,8 +1,17 @@
-; Copyright 2026 emirzhan · FUNRL v1.0
+; Copyright 2026 emirzhan
+; SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 Unicode true
 RequestExecutionLevel user
 SetCompressor /SOLID zlib
 Name "DocCheck"
+VIProductVersion "0.9.0.0"
+VIAddVersionKey /LANG=1033 "ProductName" "DocCheck"
+VIAddVersionKey /LANG=1033 "CompanyName" "emirzhan"
+VIAddVersionKey /LANG=1033 "FileDescription" "DocCheck Setup"
+VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright (c) 2026 emirzhan"
+VIAddVersionKey /LANG=1033 "FileVersion" "${BUILD_VERSION}"
+VIAddVersionKey /LANG=1033 "ProductVersion" "${BUILD_VERSION}"
+VIAddVersionKey /LANG=1033 "Comments" "${LICENSE_NAME}"
 OutFile "..\release\DocCheck-Setup-Windows-x64.exe"
 InstallDir "$LOCALAPPDATA\Programs\DocCheck"
 Icon "..\assets\doccheck.ico"
@@ -12,7 +21,8 @@ UninstallIcon "..\assets\doccheck.ico"
 !include "FileFunc.nsh"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\DocCheck"
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "..\LICENSE"
+!define MUI_LICENSEPAGE_TEXT_TOP "${LICENSE_NAME}"
+!insertmacro MUI_PAGE_LICENSE "..\build\installer-license.txt"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -37,7 +47,7 @@ Section "DocCheck"
   WriteRegStr HKCU "${KEY}" "DisplayName" "DocCheck"
   WriteRegStr HKCU "${KEY}" "DisplayIcon" "$INSTDIR\DocCheck.exe"
   WriteRegStr HKCU "${KEY}" "Publisher" "emirzhan"
-  WriteRegStr HKCU "${KEY}" "DisplayVersion" "0.9.0-beta.1"
+  WriteRegStr HKCU "${KEY}" "DisplayVersion" "${BUILD_VERSION}"
   WriteRegStr HKCU "${KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   done:
 SectionEnd

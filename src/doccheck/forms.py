@@ -1,4 +1,5 @@
-# Copyright 2026 emirzhan · FUNRL v1.0
+# Copyright 2026 emirzhan
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 import json
 from datetime import datetime
 from pathlib import Path
@@ -23,13 +24,32 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import exchange
+from . import LICENSE_NAME, exchange
 from .engine import extract, render_pdf, safe_bytes
+from .licensing import documents
 from .store import DEFAULT, FREQ, ORG, RULE
 from .widgets import Grid, box, btn, combo, icon, label, scroll, spin
 
 
 class Forms:
+    def show_license(self):
+        window = self.dialog("license", 660, 540)
+        files = documents(self.lang, self.t)
+        selection = combo({path: title for title, path in files})
+        text = QPlainTextEdit()
+        text.setReadOnly(True)
+
+        def display(index):
+            text.setPlainText(files[index][1].read_text(encoding="utf-8-sig"))
+
+        display(0)
+        selection.currentIndexChanged.connect(display)
+        window.layout().addWidget(label(LICENSE_NAME, "heading"))
+        window.layout().addWidget(selection)
+        window.layout().addWidget(text, 1)
+        window.layout().addWidget(box(None, self.button("close", window.accept)))
+        window.exec()
+
     def dialog(self, key, w=470, h=None):
         d = QDialog(self)
         d.setWindowTitle("DocCheck · " + self.t(key))

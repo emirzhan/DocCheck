@@ -78,4 +78,9 @@ jobs:
         run: |
           sha256sum * > SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --draft --prerelease --verify-tag --title "DocCheck $GITHUB_REF_NAME" --notes "Pre-release. Unsigned packages. See THIRD_PARTY_NOTICES.md for sources and terms."
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          Unsigned preview. Source Available, free for internal business use under the [PolyForm Internal Use License 1.0.0](https://polyformproject.org/licenses/internal-use/1.0.0).
+
+          Third-party licenses apply separately. See the bundled THIRD_PARTY_NOTICES.md, the companion source archives and the corresponding [Qt sources](https://download.qt.io/official_releases/qt/6.12/6.12.1/single/qt-everywhere-src-6.12.1.tar.xz) and [PySide6 and Shiboken6 sources](https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/pyside-setup-everywhere-src-6.12.1.tar.xz).
+          NOTES
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --draft --prerelease --verify-tag --title "DocCheck $GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"

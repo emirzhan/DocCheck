@@ -1,4 +1,5 @@
-# Copyright 2026 emirzhan · FUNRL v1.0
+# Copyright 2026 emirzhan
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 """Functional desktop flows. Do not touch the user's profile or launch a mail app."""
 
 import json
@@ -38,6 +39,26 @@ def wait_job(w):
     assert not w.job
 
 
+def on_dialog(callback):
+    """Wait for the dialog itself, even if repainting takes longer than one timer tick."""
+    deadline = time.monotonic() + 10
+
+    def inspect():
+        dialog = QApplication.activeModalWidget()
+        if isinstance(dialog, QDialog):
+            try:
+                callback()
+            finally:
+                if dialog.isVisible():
+                    dialog.reject()
+        elif time.monotonic() < deadline:
+            QTimer.singleShot(15, inspect)
+        else:
+            pytest.fail("Expected modal dialog did not open")
+
+    QTimer.singleShot(15, inspect)
+
+
 @pytest.mark.parametrize("language", list(LANGS))
 def test_demo_languages(app, tmp_path, language):
     s = Store(tmp_path / "db")
@@ -70,7 +91,7 @@ def test_demo_languages(app, tmp_path, language):
         if isinstance(dialog, QDialog):
             press(dialog, w.t("copy"))
 
-    QTimer.singleShot(30, copy)
+    on_dialog(copy)
     press(w, w.t("draft"))
     body = app.clipboard().text()
     assert w.rules[3]["name"] in body and w.rules[0]["name"] not in body
@@ -94,14 +115,14 @@ def test_workflow(app, tmp_path, monkeypatch):
         d.findChild(QLineEdit).setText("Test")
         press(d, w.t("ok"))
 
-    QTimer.singleShot(25, create)
+    on_dialog(create)
     press(w, w.t("new"))
     assert s.pid
     w.go("org")
     data = tmp_path / "contacts.xlsx"
     exchange.export(data, "Contacts", ["Name", "BIN"], [["Север", "001200300400"]])
     table = exchange.read_table(data)
-    QTimer.singleShot(25, lambda: press(app.activeModalWidget(), w.t("import")))
+    on_dialog(lambda: press(app.activeModalWidget(), w.t("import")))
     w.mapping("org", str(data), exchange.sheets(data), table)
     assert w.orgs[0]["bin"] == "001200300400"
     w.go("rule")
@@ -111,7 +132,7 @@ def test_workflow(app, tmp_path, monkeypatch):
         d.findChildren(QLineEdit)[0].setText("Invoice")
         press(d, w.t("ok"))
 
-    QTimer.singleShot(25, add)
+    on_dialog(add)
     press(w, w.t("add"))
     assert totals(w.cells) == (0, 1, 0)
     file = tmp_path / "invoice.txt"

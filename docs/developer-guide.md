@@ -70,13 +70,15 @@ Keep test materials fictional. Never attach a user database, scanned documents o
 
 ## Package on the target OS
 
+The [PolyForm Internal Use License 1.0.0](../LICENSE) permits making changes and building for internal business use. These instructions do not grant permission to share a build. Publishing instructions are for the rightsholder and parties with separate authority.
+
 Use a clean checkout or a disposable build directory. PyInstaller's `--noconfirm` build replaces previous output under `dist/DocCheck`. Keep real portable data outside that tree. Generate the Windows OCR models before packaging.
 
 ```sh
 python scripts/build.py
 ```
 
-The build collects translations, templates, icons and license notices, then bundles the runtime and replaceable libraries in a directory. [scripts/notices.py](../scripts/notices.py) reads installed wheel metadata. The Windows build also fetches and checks the libiconv source and build recipe. Do not omit the corresponding source archive or third-party notices from redistribution.
+The [bundle specification](../scripts/DocCheck.spec) collects translations, templates, icons, license notices and replaceable libraries. [scripts/notices.py](../scripts/notices.py) reads installed wheel metadata. Windows builds also fetch and verify the libiconv source and recipe. [Bundle checks](../scripts/check_bundle.py) verify the license, notices, excluded libraries and Windows resources. Linux builds use OS libraries where available. The AppImage needs compatible native dependencies on the target system.
 
 **Windows x64.** Install NSIS with Modern UI 2. Run `python scripts/windows.py`. If the NSIS compiler is outside its default location, pass the full path to `makensis.exe` as the first argument. The script creates the portable ZIP and the installer, then installs into a temporary target twice, checks startup and runs the uninstaller. The `/TEST` option skips Start menu and registry integration during this exercise. Check normal shortcuts and uninstall registration separately on a test account.
 

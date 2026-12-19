@@ -1,4 +1,5 @@
-# Copyright 2026 emirzhan · FUNRL v1.0
+# Copyright 2026 emirzhan
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 """Capture actual Qt widgets using a temporary demonstration workspace."""
 
 import sys

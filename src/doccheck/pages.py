@@ -1,4 +1,5 @@
-# Copyright 2026 emirzhan · FUNRL v1.0
+# Copyright 2026 emirzhan
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 import json
 from pathlib import Path
 
@@ -6,7 +7,8 @@ from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication, QCheckBox, QFileDialog, QInputDialog, QLineEdit, QPlainTextEdit
 
-from . import VERSION, exchange, extras
+from . import BUILD_VERSION, LICENSE_NAME, exchange, extras
+from .licensing import library_credit
 from .store import ORG, RULE, presets, totals, validate
 from .widgets import COLORS, LANGS, Grid, box, btn, combo, label, panel, scroll, spin
 
@@ -606,12 +608,11 @@ class Pages:
                     ),
                     panel(
                         label(t("about"), "heading"),
-                        label(f"DocCheck {VERSION}   ·   © 2026 emirzhan   ·   FUNRL v1.0"),
-                        label(
-                            "Free to Use / Source Available   ·   Qt / PySide6 LGPLv3   ·   THIRD_PARTY_NOTICES.md",
-                            "sub",
-                            True,
-                        ),
+                        label(f"DocCheck {BUILD_VERSION}   ·   © 2026 emirzhan"),
+                        label(LICENSE_NAME),
+                        label(t("license_scope"), "sub", True),
+                        label(library_credit(), "sub", True),
+                        box(self.button("license", self.show_license), None),
                     ),
                     None,
                     vertical=True,

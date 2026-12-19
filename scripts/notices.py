@@ -1,11 +1,15 @@
-# Copyright 2026 emirzhan · FUNRL v1.0
+# Copyright 2026 emirzhan
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 """Assemble local notices. The optional source bundle is built only for redistribution."""
 
 import argparse
 import hashlib
 import io
+import json
 import platform
 import shutil
+import sqlite3
+import ssl
 import sys
 import sysconfig
 import urllib.request
@@ -33,7 +37,27 @@ RUNTIME = (
     "pyinstaller",
     "pyinstaller-hooks-contrib",
 )
-OPTIONAL = ("packaging", "typing-extensions", "pypdf", "setuptools")
+OPTIONAL = ("packaging", "typing-extensions", "setuptools")
+TERMS = {
+    "PySide6-Essentials": "LGPL-3.0-only",
+    "shiboken6": "LGPL-3.0-only",
+    "pillow": "MIT-CMU and wheel component notices",
+    "pypdfium2": "Apache-2.0 / BSD-3-Clause and PDFium BUILD_LICENSES",
+    "openpyxl": "MIT",
+    "et-xmlfile": "MIT and Python-derived code",
+    "xlrd": "BSD-style (see xlrd/LICENSE)",
+    "defusedxml": "PSF-2.0",
+    "rapidfuzz": "MIT",
+    "regex": "Apache-2.0 AND CNRI-Python",
+    "pyzipper": "MIT and Python-derived code",
+    "pycryptodomex": "BSD-2-Clause and public domain",
+    "pyinstaller": "GPL-2.0-or-later with bootloader exception",
+    "pyinstaller-hooks-contrib": "GPL-2.0-or-later, Apache-2.0 for runtime hooks",
+    "packaging": "Apache-2.0 OR BSD-2-Clause",
+    "typing-extensions": "PSF-2.0",
+    "setuptools": "MIT and vendor notices",
+    "tesserocr": "MIT and wheel component notices",
+}
 RECIPE = "4a9d928b0cc126a4dbc789013d49b046f9e68e70"
 ICONV = (
     "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz",
@@ -89,27 +113,33 @@ def wheel_notices(name: str) -> str:
             continue
         copy_notice(Path(entry.locate()), Path(name, *names))
         count += 1
-    if count == 0 and name in {"PySide6-Essentials", "shiboken6"}:
-        # Some Unix wheels omit the dist-info license directory. Ship the
-        # applicable upstream texts and attributions also under each component.
+    if name in {"PySide6-Essentials", "shiboken6"}:
+        # Some wheels provide only the alternate commercial terms.
+        # Include the chosen license under each component on every platform.
         for notice in ("LGPL-3.0.txt", "GPL-3.0.txt", "Qt-6.12.1-attributions.txt"):
             copy_notice(ASSETS / notice, Path(name, notice))
             count += 1
     if count == 0:
         raise ValueError(f"Missing license in {name} {package.version}")
-    return f"{name} {package.version} | https://pypi.org/project/{name}/{package.version}/"
+    return f"{name} {package.version} | {TERMS[name]} | https://pypi.org/project/{name}/{package.version}/"
 
 
 def assemble():
-    records = [f"CPython {platform.python_version()} | https://www.python.org/"]
+    records = [
+        f"CPython {platform.python_version()} | PSF-2.0 and historical terms | https://www.python.org/",
+        f"SQLite {sqlite3.sqlite_version} | public domain | https://www.sqlite.org/copyright.html",
+        f"{ssl.OPENSSL_VERSION} | see CPython and OpenSSL notices for this build",
+        "Noto Sans Regular and Bold 2.008 | OFL-1.1 | NotoSans/OFL.txt",
+        "Qt 6.12.1 | LGPL-3.0-only | See THIRD_PARTY_NOTICES.md for sources and replacement instructions.",
+    ]
     copy_notice(ROOT / "assets/fonts/OFL.txt", Path("NotoSans/OFL.txt"))
     for name in ("LICENSE", "LICENSE.ru.md", "LICENSE.kk.md", "COPYRIGHT.md", "THIRD_PARTY_NOTICES.md"):
         copy_notice(ROOT / name, Path(name))
     for name in (
         "GPL-3.0.txt",
+        "LGPL-2.1.txt",
         "LGPL-3.0.txt",
         "Apache-2.0.txt",
-        "NSIS-3.04.txt",
         "Qt-6.12.1-attributions.txt",
     ):
         copy_notice(ASSETS / name, Path(name))
@@ -119,6 +149,12 @@ def assemble():
         ASSETS / "CPython-3.13.txt",
     )
     copy_notice(license_path, Path("CPython", "LICENSE.txt"))
+    copy_notice(ASSETS / "CPython-additional.rst", Path("CPython", "additional.rst"))
+    pdfium = json.loads(
+        distribution("pypdfium2").locate_file("pypdfium2_raw/version.json").read_text(encoding="utf-8")
+    )
+    version = ".".join(str(pdfium[key]) for key in ("major", "minor", "build", "patch"))
+    records.append(f"PDFium {version} | BSD-style and dependency terms | pypdfium2/BUILD_LICENSES")
 
     for name in RUNTIME:
         records.append(wheel_notices(name))
@@ -131,18 +167,33 @@ def assemble():
         records.append(wheel_notices("tesserocr"))
         if distribution("tesserocr").version != "2.13.0":
             raise ValueError("Recheck the OCR wheel and its libiconv source before changing versions.")
-        copy_notice(OUTPUT / "tesserocr/wheel-licenses/libiconv/COPYING.LIB", Path("LGPL-2.1.txt"))
+        copy_notice(ASSETS / "NSIS-3.04.txt", Path("NSIS-3.04.txt"))
+        import tesserocr
+
+        records.extend(
+            [
+                f"Windows OCR | {tesserocr.tesseract_version().strip()}",
+                "GNU libiconv and libcharset 1.18 | LGPL-2.1 | libiconv-1.18-source.zip",
+                "tessdata_fast 4.1.0 | Apache-2.0 | eng, kaz, rus, osd",
+                "NSIS installer | zlib compression | see NSIS-3.04.txt",
+            ]
+        )
     if sys.platform.startswith("linux"):
         copy_notice(ASSETS / "AppImage.txt", Path("AppImage.txt"))
+        copy_notice(ASSETS / "ICU-73.txt", Path("ICU-73.txt"))
+        records.extend(
+            [
+                "ICU 73 | Unicode notices | ICU-73.txt",
+                "AppImage type-2 runtime fedfad51 | MIT and dependency terms | AppImage.txt",
+                "libfuse 3.15.0 | LGPL-2.1 | AppImage-runtime-source.zip",
+                "squashfuse 0.5.2 | BSD-style | AppImage.txt",
+            ]
+        )
+    if sys.platform == "darwin":
+        copy_notice(ASSETS / "ncurses.txt", Path("ncurses.txt"))
     for name in ("PySide6-Essentials", "shiboken6"):
         if distribution(name).version != "6.12.1":
             raise ValueError(f"Update corresponding Qt source URLs and attributions for {name}.")
-    records.extend(
-        [
-            "Qt 6.12.1 | LGPLv3 | See THIRD_PARTY_NOTICES.md for sources and replacement instructions.",
-            "tessdata_fast 4.1.0 | eng, kaz, rus, osd | https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0",
-        ]
-    )
     (OUTPUT / "versions.txt").write_text("\n".join(records) + "\n", encoding="utf-8")
     print(f"{len(records)} component records in {OUTPUT}")
 

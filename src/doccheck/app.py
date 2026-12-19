@@ -1,4 +1,5 @@
-# Copyright 2026 emirzhan · FUNRL v1.0
+# Copyright 2026 emirzhan
+# SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 import json
 import os
 import sqlite3
@@ -137,6 +138,7 @@ class Window(Forms, Pages, QMainWindow):
                 self.button("new", self.create, True),
                 self.button("demo", self.demo),
                 self.button("restore", lambda: self.backup(True)),
+                self.button("license", self.show_license),
                 label(t("local"), "sub"),
             )
             card.setFixedWidth(490)
@@ -545,6 +547,9 @@ def main():
                 app.processEvents()
                 window.grab()
             ok = totals(window.cells)[:2] == (21, 30)
+            from .licensing import check_notices
+
+            check_notices()
             from .engine import extract
             from .readers import render_pdf
 

@@ -1,24 +1,23 @@
 # DocCheck copyright and permissions
 
-Copyright © 2026 [emirzhan](https://github.com/emirzhan), original project rightsholder identified by the account that owns [DocCheck](https://github.com/emirzhan/DocCheck). This public account name is the attribution to retain. It makes no representation about a civil name, employer or registered business.
+Copyright © 2026 [emirzhan](https://github.com/emirzhan), original project rightsholder identified by the account that owns [DocCheck](https://github.com/emirzhan/DocCheck). The public account name does not identify a civil name, employer or registered business.
 
-Original project material is **Free to Use / Source Available** under the [Free Use and Non-Resale License v1.0](LICENSE). [Russian](LICENSE.ru.md) and [Kazakh](LICENSE.kk.md) translations are available. Preserve this notice, existing credits and license texts in distributions. Identify your own changes separately. The following short form is suitable for new project files where comments are supported.
+## Current project material
+
+The licensor offers the original DocCheck material it controls under the [PolyForm Internal Use License 1.0.0](LICENSE). The [official English text](https://polyformproject.org/licenses/internal-use/1.0.0) governs. The [Russian](LICENSE.ru.md) and [Kazakh](LICENSE.kk.md) notes are explanatory. This is Source Available software, free for permitted internal business use.
+
+The [SPDX License List](https://spdx.org/licenses/) does not include this license. The [request to add it](https://github.com/spdx/license-list-XML/issues/2849) was declined. We use a [user-defined SPDX reference](https://spdx.github.io/spdx-spec/v3.0/annexes/SPDX-license-expressions/) that resolves to the root [LICENSE](LICENSE). For original project files the notice is
 
 ```text
-Copyright (c) 2026 emirzhan. Free Use and Non-Resale License v1.0. See LICENSE.
+Copyright 2026 emirzhan
+SPDX-License-Identifier: LicenseRef-PolyForm-Internal-Use-1.0.0
 ```
 
-External contributors retain their rights in their contributions, subject to the permissions granted in the [CLA](CLA.md). Credit is recorded in file notices and repository history. Third-party authors retain their rights under their [own component licenses](THIRD_PARTY_NOTICES.md). DocCheck claims no rights in documents submitted for checking. See [commercial permissions](COMMERCIAL.md) for uses outside the public license.
+## Separate rights
 
-## Legal review notes
+- Existing grants for previously obtained versions remain governed by the terms under which they were received. See the [license at v0.9.0-beta.1](https://github.com/emirzhan/DocCheck/blob/v0.9.0-beta.1/LICENSE).
+- Contributors retain their rights, subject to grants they actually made. See the [CLA](CLA.md) and attribution in repository history. Licensors may grant other licenses to the extent they hold the necessary rights. See [separate permissions](COMMERCIAL.md).
+- Third-party code, data, fonts, tools and license texts keep their own terms and credits. See [third-party notices](THIRD_PARTY_NOTICES.md), including the rights to replace, relink and debug LGPL components. This project does not claim ownership of user documents or independently developed solutions that do not use protected DocCheck material.
+- Platform permissions to view and fork a public repository within GitHub are addressed separately in the [GitHub Terms of Service, section D](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content).
 
-The license and CLA are original project terms prepared for legal review. The notes below describe what to verify and do not amend those terms or certify enforceability. Sources consulted on 18 December 2026.
-
-| Review point | Reference and question for counsel |
-| --- | --- |
-| Rights in the original and in each contribution | Check title, employment arrangements, attribution, integrity of the work, software exceptions and the precise uses granted under the [Kazakhstan copyright law, arts. 14–16, 24 and 31–32](https://old.adilet.zan.kz/rus/docs/Z960000006_/compare). Confirm that the express zero-remuneration terms, territory and duration are effective for the intended distributions. |
-| Separate commercial editions | Verify the right to sublicense the identified contributions, including through distributors, under the [Civil Code, Special Part, arts. 965–967](https://old.adilet.zan.kz/rus/docs/K990000409_). Obtain further agreements for any gaps in authority. |
-| Acceptance and liability | Check electronic evidence, the need for signatures, contractual form, consumer protections and limits on exclusion of damages under the [Civil Code, General Part, arts. 152, 358–359, 384 and 394–396](https://adilet.zan.kz/rus/docs/K940001000_). A public account by itself does not verify legal identity or signing authority. |
-| Distribution outside Kazakhstan | Review mandatory local law in each relevant country, including language and consumer rules. See [Kazakhstan's treaty record](https://www.wipo.int/wipolex/en/treaties/parties/remarks/KZ/15) and [WIPO's Berne Convention summary](https://www.wipo.int/en/web/treaties/ip/berne/summary_berne). |
-| Public repositories and pull requests | Preserve platform permissions and record separate contributor grants. See [GitHub Terms of Service, section D](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content). |
-| Binary distribution | Check the precise modules, source access, notices and ability to replace libraries in each build under [LGPLv3, section 4](https://spdx.org/licenses/LGPL-3.0-only.html) and [Qt's guidance](https://www.qt.io/development/open-source-lgpl-obligations). |
+This page describes the origin and scope of the materials. It adds no conditions to the official license.

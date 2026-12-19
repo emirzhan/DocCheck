@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+The current source uses [PolyForm Internal Use License 1.0.0](LICENSE). Internal business use is free under its terms. The license provides no distribution rights. The change leaves existing grants for earlier versions intact. Local builds display the suffix `+polyform` to distinguish them from the released beta.
+
 ## 0.9.0-beta.1 · 2026-12-19
 
 First preview of the local monthly document review workflow. See [release assets](https://github.com/emirzhan/DocCheck/releases/tag/v0.9.0-beta.1) for available platform packages.
@@ -20,4 +24,4 @@ First preview of the local monthly document review workflow. See [release assets
 - Original documents remain outside the database backup. The working database and exported reports are unencrypted.
 - Packages are unsigned. Consult the [test record](docs/testing.md) and [known limitations](docs/limitations.md) before using the preview with business records.
 
-DocCheck is distributed under [FUNRL v1.0](LICENSE), Free to Use / Source Available. [Third-party terms](THIRD_PARTY_NOTICES.md) remain separate.
+This preview was released under [FUNRL v1.0](https://github.com/emirzhan/DocCheck/blob/v0.9.0-beta.1/LICENSE). See the [third-party notices for that release](https://github.com/emirzhan/DocCheck/blob/v0.9.0-beta.1/THIRD_PARTY_NOTICES.md).

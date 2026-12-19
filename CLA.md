@@ -1,5 +1,9 @@
 # DocCheck Contributor License Agreement v1.0
 
+**Reading note, outside the agreement.** The [original v1.0 agreement](https://github.com/emirzhan/DocCheck/blob/3deeac132e2e489e235e54772b273f6228946b6f/CLA.md) is reproduced below without changing its operative text. The named license in section 2 is a historical example of the terms the Owner may choose. That section also covers other terms. The current public grant is [PolyForm Internal Use License 1.0.0](LICENSE). This note neither changes earlier grants nor authorizes anyone to distribute DocCheck. See [contribution prerequisites](CONTRIBUTING.md).
+
+---
+
 **Contributing allows the project rightsholder to use your contribution in paid, separately licensed editions without paying you. You keep your copyright.** This agreement covers only contributions you expressly identify and accept below.
 
 ## 1. Parties and material

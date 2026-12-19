@@ -6,7 +6,11 @@
 
 **Always know which documents are missing.** DocCheck checks a folder of client files against a checklist for a reporting month. It shows which requirements are met, which files need a closer look and what to request from each client.
 
-**[v0.9.0-beta.1](https://github.com/emirzhan/DocCheck/releases/tag/v0.9.0-beta.1)** · Free to Use / Source Available · English, Russian and Kazakh
+[![PolyForm Internal Use License 1.0.0](assets/license.svg)](LICENSE)
+
+Free for internal business use · Source Available · English, Russian and Kazakh
+
+Published prerelease **[v0.9.0-beta.1](https://github.com/emirzhan/DocCheck/releases/tag/v0.9.0-beta.1)** uses its own [license](https://github.com/emirzhan/DocCheck/blob/v0.9.0-beta.1/LICENSE). The terms for the current source do not replace those terms.
 
 ![Overview showing 21 of 30 requirements fulfilled in the built-in demo](screenshots/en-home.png)
 
@@ -60,7 +64,15 @@ Matching scores are heuristic. Verify ambiguous results and OCR. The beta applie
 
 **Can I use it offline?** Yes. Local files, reports and drafts work offline. Access to a network folder and sending email depend on your own environment.
 
-**Can I use it for paid bookkeeping?** Yes. [FUNRL v1.0](LICENSE) allows free internal business use, private modifications, forks and free redistribution under its terms. Resale, paid access, paid SaaS and inclusion in paid products require separate written permission. See [copyright](COPYRIGHT.md), [commercial licensing](COMMERCIAL.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+**Can an accounting firm use DocCheck?** A firm can use and modify DocCheck free of charge for its internal business operations. Checking files in the firm's own workflow is one example. Offering clients a copy or access to the software falls outside that permission.
+
+## License
+
+The current source is available under the [PolyForm Internal Use License 1.0.0](LICENSE) ([official text](https://polyformproject.org/licenses/internal-use/1.0.0)). It permits internal business use by you and your company, including changes and new works for that purpose. It does not grant blanket permission for personal, educational or research use.
+
+Redistribution of original or modified copies is prohibited, including free distribution. The license does not permit sublicensing, transferring your license, reselling DocCheck or providing it to others as a hosted service. For uses outside the grant, see [separate permissions](COMMERCIAL.md). [Third-party components](THIRD_PARTY_NOTICES.md) retain their own terms.
+
+The project uses the local SPDX reference `LicenseRef-PolyForm-Internal-Use-1.0.0`. See [copyright and attribution](COPYRIGHT.md).
 
 ## Documentation and development
 
@@ -76,6 +88,6 @@ python -m pytest
 - [Classification](docs/classification-algorithm.md) · [OCR](docs/ocr.md) · [Import, export and drafts](docs/exchange.md) · [Sorting and Ollama](docs/extras.md)
 - [Testing](docs/testing.md) · [Classification metrics](docs/metrics.md) · [Performance](docs/performance.md) · [Alternative tools](docs/competitor-analysis.md)
 - [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Project status](PROJECT_STATUS.md) · [Report a security issue](SECURITY.md)
-- [Contributing](CONTRIBUTING.md) · [Contributor agreement](CLA.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [License in Russian](LICENSE.ru.md) · [License in Kazakh](LICENSE.kk.md)
+- [Contributing](CONTRIBUTING.md) · [Contributor agreement](CLA.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [License notes in Russian](LICENSE.ru.md) · [License notes in Kazakh](LICENSE.kk.md)
 
 © 2026 emirzhan
