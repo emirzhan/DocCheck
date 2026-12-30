@@ -1,0 +1,130 @@
+name: Desktop
+on:
+  push:
+    branches: [main, 'release/**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install ruff==0.17.8 pip-audit
+      - run: ruff check src tests scripts
+      - run: pip-audit --disable-pip --no-deps -r requirements-dev.txt
+      - run: python scripts/audit_pins.py
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, ubuntu-24.04, macos-26]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      QT_QPA_PLATFORM: offscreen
+      OPENPYXL_LXML: 'False'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-keysyms1 libxcb-icccm4 libxcb-shape0 squashfs-tools fonts-dejavu-core tesseract-ocr xvfb xauth
+      - if: runner.os == 'macOS'
+        run: command -v tesseract || brew install tesseract
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pip check
+      - if: runner.os == 'Windows'
+        run: python scripts/models.py tessdata
+      - run: python -m pytest -q -ra
+      - run: python src/main.py --smoke
+      - if: github.event_name != 'pull_request'
+        run: python scripts/build.py
+      - if: github.event_name != 'pull_request' && runner.os == 'Windows'
+        name: Exercise installation, upgrade, removal and portable ZIP
+        run: python scripts/windows.py
+      - if: github.event_name != 'pull_request' && runner.os == 'Windows' && runner.environment == 'github-hosted'
+        name: Verify registration on a disposable Windows profile
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DocCheck'
+          $link = Join-Path ([Environment]::GetFolderPath('Programs')) 'DocCheck.lnk'
+          $folder = Join-Path $env:LOCALAPPDATA 'Programs\DocCheck'
+          $exe = Join-Path $folder 'DocCheck.exe'
+          $remove = Join-Path $folder 'Uninstall.exe'
+          if ((Test-Path $folder) -or (Test-Path $key) -or (Test-Path $link)) {
+            throw 'Pre-existing DocCheck installation'
+          }
+          $setup = Start-Process -FilePath release/DocCheck-Setup-Windows-x64.exe -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw 'Setup failed' }
+          $item = Get-ItemProperty -LiteralPath $key
+          $version = python -c "import sys; sys.path.insert(0, 'src'); from doccheck import VERSION; print(VERSION)"
+          $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
+          if ($item.DisplayVersion -ne $version -or $item.UninstallString.Trim('"') -ne $remove -or
+              $shortcut.TargetPath -ne $exe -or !(Test-Path $link) -or !(Test-Path $exe)) {
+            throw 'Registration or shortcut mismatch'
+          }
+          $result = Start-Process -FilePath $remove -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru
+          if ($result.ExitCode -ne 0 -or (Test-Path $key) -or (Test-Path $link) -or (Test-Path $exe)) {
+            throw 'Removal left registered components'
+          }
+          Write-Output 'Registration, Start menu shortcut and unregistration passed'
+      - if: github.event_name != 'pull_request' && runner.os != 'Windows'
+        env:
+          CHECK_EXTERNAL_OCR: '1'
+          CHECK_X11: '1'
+        run: bash scripts/unix_packages.sh
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ runner.os }}
+          path: release/*
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+  release:
+    needs: [checks, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify release tag, notes and version
+        run: |
+          version=$(PYTHONPATH=src python3 -c 'from doccheck import BUILD_VERSION; print(BUILD_VERSION)')
+          test "$GITHUB_REF_NAME" = "v$version"
+          grep -F "DocCheck $GITHUB_REF_NAME" docs/release.md
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          merge-multiple: true
+          path: packages
+      - name: Assemble verified packages in a draft
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in DocCheck-Setup-Windows-x64.exe DocCheck-Portable-Windows-x64.zip DocCheck-Linux.AppImage DocCheck-macOS.dmg {AppImage-runtime,libiconv-1.18}-source.zip DocCheck-{Linux,macOS,Windows}{.cdx.json,-notices.zip}; do
+            test -s "$file"
+          done
+          test "$(find . -type f | wc -l)" -eq 12
+          sha256sum * > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          flags=(--draft --verify-tag)
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" "${flags[@]}" --title "DocCheck $GITHUB_REF_NAME" --notes-file ../docs/release.md

@@ -1,0 +1,3 @@
+# Keep the official English download byte-for-byte identical on every platform.
+/LICENSE -text
+*.sh text eol=lf

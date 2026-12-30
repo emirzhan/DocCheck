@@ -1,0 +1,267 @@
+[
+  {
+    "name": "Бухгалтерия",
+    "rules": [
+      {
+        "name": "Банковская выписка",
+        "aliases": "Банк көшірмесі, Bank statement, выписка",
+        "category": "Бухгалтерия"
+      },
+      {
+        "name": "Электронная счёт-фактура",
+        "aliases": "Электрондық шот-фактура, Electronic invoice, ЭСФ,счет фактура,invoice",
+        "category": "Бухгалтерия"
+      },
+      {
+        "name": "Акт выполненных работ",
+        "aliases": "Орындалған жұмыстар актісі, Work completion certificate, акт работ",
+        "category": "Бухгалтерия"
+      },
+      {
+        "name": "Товарная накладная",
+        "aliases": "Тауар жүкқұжаты, Delivery note, накладная",
+        "category": "Бухгалтерия"
+      },
+      {
+        "name": "Реестр заработной платы",
+        "aliases": "Жалақы тізілімі, Payroll register, зарплата",
+        "category": "Бухгалтерия"
+      }
+    ]
+  },
+  {
+    "name": "Кадры",
+    "rules": [
+      {
+        "name": "Табель учёта времени",
+        "aliases": "Жұмыс уақытының табелі, Timesheet",
+        "category": "Кадры"
+      },
+      {
+        "name": "Приказ об отпуске",
+        "aliases": "Демалыс туралы бұйрық, Leave order",
+        "category": "Кадры"
+      }
+    ]
+  },
+  {
+    "name": "Приём на работу",
+    "rules": [
+      {
+        "name": "Заявление о приёме",
+        "aliases": "Қабылдау туралы өтініш, Job application",
+        "category": "Приём на работу"
+      },
+      {
+        "name": "Трудовой договор",
+        "aliases": "Еңбек шарты, Employment contract",
+        "category": "Приём на работу"
+      },
+      {
+        "name": "Приказ о приёме",
+        "aliases": "Қабылдау туралы бұйрық, Hiring order",
+        "category": "Приём на работу"
+      }
+    ]
+  },
+  {
+    "name": "Личное дело",
+    "rules": [
+      {
+        "name": "Личная карточка",
+        "aliases": "Жеке карточка, Employee record",
+        "category": "Личное дело"
+      },
+      {
+        "name": "Диплом",
+        "aliases": "Diploma",
+        "category": "Личное дело"
+      },
+      {
+        "name": "Согласие на обработку данных",
+        "aliases": "Деректерді өңдеуге келісім, Data processing consent",
+        "category": "Личное дело"
+      }
+    ]
+  },
+  {
+    "name": "Поставщик",
+    "rules": [
+      {
+        "name": "Договор поставки",
+        "aliases": "Жеткізу шарты, Supply agreement",
+        "category": "Поставщик"
+      },
+      {
+        "name": "Спецификация",
+        "aliases": "Ерекшелік, Specification",
+        "category": "Поставщик"
+      },
+      {
+        "name": "Счёт на оплату",
+        "aliases": "Төлем шоты, Payment invoice",
+        "category": "Поставщик"
+      }
+    ]
+  },
+  {
+    "name": "Контрагент",
+    "rules": [
+      {
+        "name": "Справка о регистрации",
+        "aliases": "Тіркеу туралы анықтама, Registration certificate",
+        "category": "Контрагент"
+      },
+      {
+        "name": "Банковские реквизиты",
+        "aliases": "Банк деректемелері, Bank details",
+        "category": "Контрагент"
+      },
+      {
+        "name": "Доверенность",
+        "aliases": "Сенімхат, Power of attorney",
+        "category": "Контрагент"
+      }
+    ]
+  },
+  {
+    "name": "Тендер",
+    "rules": [
+      {
+        "name": "Ценовое предложение",
+        "aliases": "Баға ұсынысы, Quotation",
+        "category": "Тендер"
+      },
+      {
+        "name": "Техническая спецификация",
+        "aliases": "Техникалық ерекшелік, Technical specification",
+        "category": "Тендер"
+      },
+      {
+        "name": "Гарантийное письмо",
+        "aliases": "Кепілдік хат, Letter of guarantee",
+        "category": "Тендер"
+      }
+    ]
+  },
+  {
+    "name": "Строительство",
+    "rules": [
+      {
+        "name": "Смета",
+        "aliases": "Cost estimate",
+        "category": "Строительство"
+      },
+      {
+        "name": "Акт скрытых работ",
+        "aliases": "Жасырын жұмыстар актісі, Concealed works report",
+        "category": "Строительство"
+      },
+      {
+        "name": "Журнал работ",
+        "aliases": "Жұмыс журналы, Site diary",
+        "category": "Строительство"
+      }
+    ]
+  },
+  {
+    "name": "Аудит",
+    "rules": [
+      {
+        "name": "Оборотно-сальдовая ведомость",
+        "aliases": "Айналым-сальдо ведомосі, Trial balance",
+        "category": "Аудит"
+      },
+      {
+        "name": "Главная книга",
+        "aliases": "Бас кітап, General ledger",
+        "category": "Аудит"
+      },
+      {
+        "name": "Акт сверки",
+        "aliases": "Салыстыру актісі, Reconciliation statement",
+        "category": "Аудит"
+      }
+    ]
+  },
+  {
+    "name": "Удостоверения и сертификаты",
+    "rules": [
+      {
+        "name": "Удостоверение личности",
+        "aliases": "Жеке куәлік, Identity card",
+        "category": "Удостоверения и сертификаты"
+      },
+      {
+        "name": "Сертификат соответствия",
+        "aliases": "Сәйкестік сертификаты, Certificate of conformity",
+        "category": "Удостоверения и сертификаты"
+      }
+    ]
+  },
+  {
+    "name": "Договоры",
+    "rules": [
+      {
+        "name": "Договор",
+        "aliases": "Шарт, Contract",
+        "category": "Договоры"
+      },
+      {
+        "name": "Дополнительное соглашение",
+        "aliases": "Қосымша келісім, Addendum",
+        "category": "Договоры"
+      },
+      {
+        "name": "Протокол разногласий",
+        "aliases": "Келіспеушіліктер хаттамасы, Protocol of disagreements",
+        "category": "Договоры"
+      }
+    ]
+  },
+  {
+    "name": "Транспорт",
+    "rules": [
+      {
+        "name": "Путевой лист",
+        "aliases": "Жол парағы, Trip sheet",
+        "category": "Транспорт"
+      },
+      {
+        "name": "Транспортная накладная",
+        "aliases": "Көлік жүкқұжаты, Waybill",
+        "category": "Транспорт"
+      }
+    ]
+  },
+  {
+    "name": "Образование",
+    "rules": [
+      {
+        "name": "Заявление на зачисление",
+        "aliases": "Қабылдауға өтініш, Enrollment application",
+        "category": "Образование"
+      },
+      {
+        "name": "Аттестат",
+        "aliases": "School certificate",
+        "category": "Образование"
+      }
+    ]
+  },
+  {
+    "name": "Универсальный перечень",
+    "rules": [
+      {
+        "name": "Заявление",
+        "aliases": "Өтініш, Application",
+        "category": "Универсальный перечень"
+      },
+      {
+        "name": "Подтверждающий документ",
+        "aliases": "Растайтын құжат, Supporting document",
+        "category": "Универсальный перечень"
+      }
+    ]
+  }
+]
